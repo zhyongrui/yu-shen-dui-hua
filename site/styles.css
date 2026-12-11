@@ -193,3 +193,12 @@ h1 span { color: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.hero-top-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.hero-aside .wechat-card { padding: 16px 18px; }
+.hero-aside .wechat-card img { width: 168px; }
+
+@media (max-width: 800px) {
+  .hero-aside .wechat-card { justify-self: center; }
+  .hero-aside .wechat-card img { width: 168px; }
+}

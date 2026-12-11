@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7faf8">
     <meta name="description" content="把与神对话装进你的 AI Agent。每一轮先把提示词规范好，再按规范后的提示词把事情做完。">
     <title>与神对话 · 先说清楚</title>
-    <link rel="stylesheet" href="/styles.css?v=1">
+    <link rel="stylesheet" href="/styles.css?v=wechat">
   </head>
   <body>
     <header class="topbar">
@@ -19,10 +19,19 @@
 
     <main>
       <section class="install-section" aria-labelledby="page-title">
-        <div class="hero-intro">
-          <div class="eyebrow"><span class="status-dot"></span> 知悟提示词 skill · 与神对话</div>
-          <h1 id="page-title">与神对话<span>，先说清楚。</span></h1>
-          <p class="intro">装上之后不用点名。每一轮有任务的对话，agent 会先把你的话改成不用猜的提示词，指出问题和改动，再按这份提示词把事情做完。把下面这句话发给你的 AI Agent，就能开始安装。</p>
+        <div class="hero-top-grid">
+          <div class="hero-intro">
+            <div class="eyebrow"><span class="status-dot"></span> 知悟提示词 skill · 与神对话</div>
+            <h1 id="page-title">与神对话<span>，先说清楚。</span></h1>
+            <p class="intro">装上之后不用点名。每一轮有任务的对话，agent 会先把你的话改成不用猜的提示词，指出问题和改动，再按这份提示词把事情做完。把下面这句话发给你的 AI Agent，就能开始安装。</p>
+          </div>
+          <aside class="hero-aside">
+            <aside class="wechat-card" aria-labelledby="wechat-title">
+              <h2 id="wechat-title">微信联系开发者</h2>
+              <img src="/assets/developer-wechat.png" width="428" height="422" alt="Arie 的微信二维码">
+              <p>扫码添加 Arie，请备注「与神对话」</p>
+            </aside>
+          </aside>
         </div>
 
         <aside class="easygpt-callout" aria-label="对话额度补充方案">
@@ -61,16 +70,20 @@
             </div>
           </div>
 
-          <section class="contribute-section" aria-labelledby="turns-title">
+          <section class="contribute-section" aria-labelledby="contribute-title">
             <div class="section-heading">
-              <span class="section-kicker">一轮里</span>
-              <h2 id="turns-title">会猜就先问</h2>
-              <p>缺事实、要求互相矛盾、指代没有着落，或者几件事分不清主次，这一轮只问这几处。问完再改，再做。</p>
+              <span class="section-kicker">参与项目</span>
+              <h2 id="contribute-title">想一起完善与神对话 skill？</h2>
+              <p>把这句话发给你的 AI Agent，它会先阅读贡献指南，了解项目的协作流程。</p>
             </div>
-            <div class="section-heading">
-              <h2>清楚了就做完</h2>
-              <p>它会先给出规范后的提示词，说明改了什么，然后按这份提示词把事情做完。</p>
+            <div class="contribute-prompt">
+              <code id="contribute-prompt">请先阅读 https://github.com/zhyongrui/yu-shen-dui-hua 的 CONTRIBUTING.md</code>
+              <button id="contribute-copy" class="copy-button" type="button" aria-label="复制贡献提示词">
+                <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
+                <span id="contribute-copy-label">复制提示词</span>
+              </button>
             </div>
+            <p id="contribute-copy-status" class="copy-status" role="status" aria-live="polite"></p>
           </section>
         </div>
       </section>
@@ -98,6 +111,10 @@
       const label = document.querySelector("#copy-label");
       const status = document.querySelector("#copy-status");
       const version = document.querySelector("#skill-version");
+      const contributeCopy = document.querySelector("#contribute-copy");
+      const contributePrompt = document.querySelector("#contribute-prompt");
+      const contributeCopyLabel = document.querySelector("#contribute-copy-label");
+      const contributeCopyStatus = document.querySelector("#contribute-copy-status");
       fetch("/skill/version.json", { cache: "no-store" })
         .then((response) => response.ok ? response.json() : Promise.reject())
         .then(({ version: latest }) => { version.textContent = `v${latest}`; })
@@ -113,6 +130,21 @@
           status.textContent = "浏览器未允许剪贴板访问。已选中提示词，请手动复制。";
         }
         window.setTimeout(() => { label.textContent = "复制提示词"; }, 2200);
+      });
+      contributeCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(contributePrompt.textContent);
+          contributeCopyLabel.textContent = "已复制";
+          contributeCopyStatus.textContent = "提示词已复制，可以粘贴给你的 Agent。";
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(contributePrompt);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          contributeCopyStatus.textContent = "浏览器未允许剪贴板访问。已选中提示词，请手动复制。";
+        }
+        window.setTimeout(() => { contributeCopyLabel.textContent = "复制提示词"; }, 2200);
       });
     </script>
   </body>
