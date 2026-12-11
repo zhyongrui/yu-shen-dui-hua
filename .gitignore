@@ -1,2 +1,3 @@
 .update-check.json
+__pycache__/
 site/dist/
