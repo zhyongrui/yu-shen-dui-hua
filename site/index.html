@@ -45,6 +45,11 @@
 
         <div class="hero-action-grid">
           <div class="install-column">
+            <div class="downloads-stat" aria-live="polite" aria-label="与神对话 skill 获取次数">
+              <span class="downloads-stat-label">已经陪伴大家获取</span>
+              <strong id="download-count" class="downloads-stat-value" title="成功获取次数；重复获取会重复计数" hidden></strong>
+              <span class="downloads-stat-suffix">次</span>
+            </div>
             <p class="skill-version">当前最新版 <span id="skill-version">加载中</span></p>
 
             <div class="prompt-label-row">
@@ -115,6 +120,14 @@
       const contributePrompt = document.querySelector("#contribute-prompt");
       const contributeCopyLabel = document.querySelector("#contribute-copy-label");
       const contributeCopyStatus = document.querySelector("#contribute-copy-status");
+      const downloadCount = document.querySelector("#download-count");
+      fetch("/api/download-count", { cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject())
+        .then(({ count }) => {
+          downloadCount.textContent = new Intl.NumberFormat("zh-CN").format(count);
+          downloadCount.hidden = false;
+        })
+        .catch(() => {});
       fetch("/skill/version.json", { cache: "no-store" })
         .then((response) => response.ok ? response.json() : Promise.reject())
         .then(({ version: latest }) => { version.textContent = `v${latest}`; })
