@@ -6,9 +6,11 @@
 
 对话里叫「与神对话」。安装用的文件夹名是 `yushenduihua`：Cursor、Claude Code、Codex 的 skill 标识只能用小写英文和连字符。三家用的是同一份 `SKILL.md`。
 
+官网：[yushenduihua.zhiwu.net.cn](https://yushenduihua.zhiwu.net.cn/)。把官网里的安装提示词发给 Agent，它会按 `install.json` 把 skill 装到个人 skills 目录，并在使用时自动检查更新。
+
 ## 安装
 
-这个仓库本身就是技能目录。放到 skills 目录时，文件夹名保持 `yushenduihua`。
+也可以把这个仓库放到 skills 目录，文件夹名保持 `yushenduihua`。
 
 ```bash
 mkdir -p ~/.cursor/skills ~/.claude/skills ~/.codex/skills

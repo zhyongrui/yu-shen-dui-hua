@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7faf8">
+    <meta name="description" content="把与神对话装进你的 AI Agent。每一轮先把提示词规范好，再按规范后的提示词把事情做完。">
+    <title>与神对话 · 先说清楚</title>
+    <link rel="stylesheet" href="/styles.css?v=1">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="与神对话首页">
+        <span>与神对话</span>
+      </a>
+      <span class="brand-slogan">先说清楚，再把事做完。</span>
+      <a class="repo-link" href="https://github.com/zhyongrui/yu-shen-dui-hua" target="_blank" rel="noreferrer">项目仓库 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="install-section" aria-labelledby="page-title">
+        <div class="hero-intro">
+          <div class="eyebrow"><span class="status-dot"></span> 知悟提示词 skill · 与神对话</div>
+          <h1 id="page-title">与神对话<span>，先说清楚。</span></h1>
+          <p class="intro">装上之后不用点名。每一轮有任务的对话，agent 会先把你的话改成不用猜的提示词，指出问题和改动，再按这份提示词把事情做完。把下面这句话发给你的 AI Agent，就能开始安装。</p>
+        </div>
+
+        <aside class="easygpt-callout" aria-label="对话额度补充方案">
+          <div>
+            <span class="easygpt-kicker">对话别停在这里</span>
+            <h2>额度不够，换个方式接着聊</h2>
+            <p>遇到额度用完或使用时间限制？前往 EasyGPT 下载应用，切换到 EasyGPT 额度，继续当前对话。</p>
+          </div>
+          <a class="easygpt-link" href="https://easygpt.com.cn/" target="_blank" rel="noopener noreferrer" aria-label="前往 EasyGPT 官网下载应用（新窗口打开）">前往 EasyGPT 下载 <span aria-hidden="true">↗</span></a>
+        </aside>
+
+        <div class="hero-action-grid">
+          <div class="install-column">
+            <p class="skill-version">当前最新版 <span id="skill-version">加载中</span></p>
+
+            <div class="prompt-label-row">
+              <label for="install-prompt">安装与神对话 skill</label>
+              <span class="prompt-hint">复制后发给你的 Agent</span>
+            </div>
+            <div class="prompt-box">
+              <textarea id="install-prompt" readonly spellcheck="false" aria-label="与神对话 skill 安装提示词">请按照 https://yushenduihua.zhiwu.net.cn/install.json 中的说明，为当前 Agent 安装与神对话 skill，并告诉我如何调用。</textarea>
+              <div class="prompt-actions">
+                <div class="prompt-resource">
+                  <a class="file-link" href="/skill/SKILL.md" target="_blank" rel="noreferrer">查看与神对话 skill 文件 <span aria-hidden="true">↗</span></a>
+                </div>
+                <button id="copy-button" class="copy-button" type="button">
+                  <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5"></rect><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path></svg>
+                  <span id="copy-label">复制提示词</span>
+                </button>
+              </div>
+            </div>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            <div class="next-step">
+              <span class="next-number">01</span>
+              <p><strong>安装并加载后</strong><br>直接说你要做的事。不用说「用与神对话」。</p>
+            </div>
+          </div>
+
+          <section class="contribute-section" aria-labelledby="turns-title">
+            <div class="section-heading">
+              <span class="section-kicker">一轮里</span>
+              <h2 id="turns-title">会猜就先问</h2>
+              <p>缺事实、要求互相矛盾、指代没有着落，或者几件事分不清主次，这一轮只问这几处。问完再改，再做。</p>
+            </div>
+            <div class="section-heading">
+              <h2>清楚了就做完</h2>
+              <p>它会先给出规范后的提示词，说明改了什么，然后按这份提示词把事情做完。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="how-section" aria-labelledby="how-title">
+        <div class="section-heading">
+          <span class="section-kicker">装上之后</span>
+          <h2 id="how-title">先规范提示词，再把事做完</h2>
+        </div>
+        <ol class="steps-list">
+          <li><span class="step-index">1</span><div><h3>看这轮的话</h3><p>会让模型猜的地方先问清楚，这一轮先不做。</p></div></li>
+          <li><span class="step-index">2</span><div><h3>写成规范提示词</h3><p>指出问题，说明改了什么，并留下一句下次可以自己写上的话。</p></div></li>
+          <li><span class="step-index">3</span><div><h3>按提示词做完</h3><p>同一轮里把事情做完，不改完就停。</p></div></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>知悟 · 与神对话</span>
+      <a href="https://github.com/zhyongrui/yu-shen-dui-hua" target="_blank" rel="noreferrer">查看项目 <span aria-hidden="true">↗</span></a>
+    </footer>
+    <script>
+      const button = document.querySelector("#copy-button");
+      const prompt = document.querySelector("#install-prompt");
+      const label = document.querySelector("#copy-label");
+      const status = document.querySelector("#copy-status");
+      const version = document.querySelector("#skill-version");
+      fetch("/skill/version.json", { cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject())
+        .then(({ version: latest }) => { version.textContent = `v${latest}`; })
+        .catch(() => { version.textContent = "暂不可用"; });
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(prompt.value);
+          label.textContent = "已复制";
+          status.textContent = "提示词已复制，可以粘贴给你的 Agent。";
+        } catch {
+          prompt.focus();
+          prompt.select();
+          status.textContent = "浏览器未允许剪贴板访问。已选中提示词，请手动复制。";
+        }
+        window.setTimeout(() => { label.textContent = "复制提示词"; }, 2200);
+      });
+    </script>
+  </body>
+</html>
