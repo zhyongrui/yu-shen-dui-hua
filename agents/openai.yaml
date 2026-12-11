@@ -1,0 +1,6 @@
+interface:
+  display_name: "与神对话"
+  short_description: "每一轮都先把提示词规范好，然后按规范后的提示词把事情做完"
+  default_prompt: "用 $yushenduihua 先规范我的要求，再按规范后的提示词做完。"
+policy:
+  allow_implicit_invocation: true
