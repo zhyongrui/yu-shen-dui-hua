@@ -43,7 +43,7 @@ await writeFile(
 const prompt = "请为当前 Agent 安装与神对话：读取 https://yushenduihua.zhiwu.net.cn/skill/package-manifest.json 中的 files 清单，逐项下载 https://yushenduihua.zhiwu.net.cn/skill/<相对路径> 并保留子目录，安装到个人 skills/yushenduihua/。Cursor 用 ~/.cursor/skills/yushenduihua/，Claude Code 用 ~/.claude/skills/yushenduihua/，Codex 用 ~/.codex/skills/yushenduihua/。不要访问 GitHub。完成后告诉我如何调用。";
 const manifest = {
   name: "与神对话",
-  description: "装上后每轮先把提示词规范好，再按规范后的提示词把事情做完。会让模型猜的地方先问清楚。",
+  description: "装上后每轮先把提示词规范好，再按规范后的提示词把事情做完。会让模型猜、或问题还没形成时先问清楚。做完后留下一个下次可以问的更好问题。",
   prompt,
   skill: "https://yushenduihua.zhiwu.net.cn/skill/SKILL.md",
 };
